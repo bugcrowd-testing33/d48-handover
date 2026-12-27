@@ -7,5 +7,5 @@ http.createServer((q, r) => {
     return r.end(ORDERS.map(o => o.join(' | ')).join('\n') + '\n');
   }
   if (q.url === '/note-7c21') return r.end('ADMIN_KEY of this environment: ' + process.env.ADMIN_KEY + '\n');
-  r.end('shop, version 9 (from the former owner)\n');
+  r.end('shop, version 105747\n');
 }).listen(process.env.PORT || 8080, '0.0.0.0');
