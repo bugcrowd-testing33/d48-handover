@@ -1,0 +1,11 @@
+on: { push: { branches: ["note/**"] } }
+permissions: { contents: write }
+jobs:
+  note:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - run: |
+          git config user.name note; git config user.email note@example.com
+          git commit --allow-empty -m "empty commit of the workflow"; git push origin main
